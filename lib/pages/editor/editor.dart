@@ -157,6 +157,10 @@ class EditorState extends State<Editor> {
   }();
   Tool get currentTool => _currentTool;
   set currentTool(Tool tool) {
+    final oldTool = _currentTool;
+    if (oldTool.toolId != tool.toolId && oldTool != Tool.textEditing) {
+      _previousTool = oldTool;
+    }
     _currentTool = tool;
     if (tool is! Eraser) _lastNonEraserTool = tool;
     stows.lastTool.value = tool.toolId;
@@ -172,6 +176,11 @@ class EditorState extends State<Editor> {
 
   ValueNotifier<QuillStruct?> quillFocus = ValueNotifier(null);
   final ValueNotifier<int> toggleColorOptionsSignal = ValueNotifier(0);
+
+  /// The tool that was active before the current one,
+  /// used by the Apple Pencil "switch to previous tool" action.
+  /// Never [Tool.textEditing].
+  Tool? _previousTool;
 
   /// The last non-Eraser [currentTool] value.
   late Tool _lastNonEraserTool = Pen.currentPen;
@@ -311,9 +320,7 @@ class EditorState extends State<Editor> {
       case ApplePencilGestureType.doubleTap:
         stows.stylusDetected.value = true;
         stows.applePencilDoubleTapDetected.value = true;
-        _performApplePencilGestureAction(
-          stows.applePencilDoubleTapAction.value,
-        );
+        performApplePencilGestureAction(stows.applePencilDoubleTapAction.value);
       case ApplePencilGestureType.squeeze:
         final now = DateTime.now();
         final lastSqueeze = _lastApplePencilSqueeze;
@@ -325,7 +332,7 @@ class EditorState extends State<Editor> {
         _lastApplePencilSqueeze = now;
         stows.stylusDetected.value = true;
         stows.applePencilSqueezeDetected.value = true;
-        _performApplePencilGestureAction(stows.applePencilSqueezeAction.value);
+        performApplePencilGestureAction(stows.applePencilSqueezeAction.value);
     }
   }
 
@@ -826,12 +833,16 @@ class EditorState extends State<Editor> {
     if (mounted) setState(() {});
   }
 
-  void _performApplePencilGestureAction(ApplePencilGestureAction action) {
+  @visibleForTesting
+  void performApplePencilGestureAction(ApplePencilGestureAction action) {
     switch (action) {
       case .none:
         return;
       case .toggleEraser:
         _setTool(Eraser());
+      case .previousTool:
+        // Fall back to toggling the eraser until a second tool has been used.
+        _setTool(_previousTool ?? Eraser());
       case .toggleColors:
         toggleColorOptionsSignal.value++;
       case .fountainPen:

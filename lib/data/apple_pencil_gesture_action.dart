@@ -4,6 +4,7 @@ import 'package:stow_codecs/stow_codecs.dart';
 enum ApplePencilGestureAction {
   none,
   toggleEraser,
+  previousTool,
   toggleColors,
   fountainPen,
   ballpointPen,
@@ -26,6 +27,7 @@ class _ApplePencilGestureActionCodec
     return switch (input) {
       .none => 'none',
       .toggleEraser => 'toggle_eraser',
+      .previousTool => 'previous_tool',
       .toggleColors => 'toggle_colors',
       .fountainPen => 'fountain_pen',
       .ballpointPen => 'ballpoint_pen',
@@ -42,6 +44,7 @@ class _ApplePencilGestureActionCodec
     return switch (encoded) {
       'none' => ApplePencilGestureAction.none,
       'toggle_eraser' => ApplePencilGestureAction.toggleEraser,
+      'previous_tool' => ApplePencilGestureAction.previousTool,
       'toggle_colors' => ApplePencilGestureAction.toggleColors,
       'fountain_pen' => ApplePencilGestureAction.fountainPen,
       'ballpoint_pen' => ApplePencilGestureAction.ballpointPen,

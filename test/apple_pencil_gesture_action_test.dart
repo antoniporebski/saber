@@ -6,6 +6,7 @@ void main() {
     const expectedIds = {
       ApplePencilGestureAction.none: 'none',
       ApplePencilGestureAction.toggleEraser: 'toggle_eraser',
+      ApplePencilGestureAction.previousTool: 'previous_tool',
       ApplePencilGestureAction.toggleColors: 'toggle_colors',
       ApplePencilGestureAction.fountainPen: 'fountain_pen',
       ApplePencilGestureAction.ballpointPen: 'ballpoint_pen',

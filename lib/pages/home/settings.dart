@@ -122,6 +122,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return switch (action) {
       .none => Icons.block,
       .toggleEraser => FontAwesomeIcons.eraser,
+      .previousTool => Symbols.history_edu,
       .toggleColors => Icons.palette,
       .fountainPen => FontAwesomeIcons.penFancy,
       .ballpointPen => FontAwesomeIcons.pen,
@@ -140,6 +141,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ' (Ctrl E)',
         '',
       ),
+      .previousTool => t.settings.applePencilGestureActionPreviousTool,
       .toggleColors => t.editor.toolbar.toggleColors.replaceFirst(
         ' (Ctrl C)',
         '',
