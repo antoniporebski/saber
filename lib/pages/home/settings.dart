@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:saber/components/navbar/responsive_navbar.dart';
 import 'package:saber/components/settings/app_info.dart';
 import 'package:saber/components/settings/nextcloud_profile.dart';
@@ -121,6 +122,7 @@ class _SettingsPageState extends State<SettingsPage> {
     return switch (action) {
       .none => Icons.block,
       .toggleEraser => FontAwesomeIcons.eraser,
+      .previousTool => Symbols.history_edu,
       .toggleColors => Icons.palette,
       .fountainPen => FontAwesomeIcons.penFancy,
       .ballpointPen => FontAwesomeIcons.pen,
@@ -139,6 +141,7 @@ class _SettingsPageState extends State<SettingsPage> {
         ' (Ctrl E)',
         '',
       ),
+      .previousTool => t.settings.applePencilGestureActionPreviousTool,
       .toggleColors => t.editor.toolbar.toggleColors.replaceFirst(
         ' (Ctrl C)',
         '',

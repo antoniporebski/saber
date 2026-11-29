@@ -160,6 +160,9 @@ class Translations$settings$en {
 
 	/// en: 'None'
 	String get applePencilGestureActionNone => 'None';
+
+	/// en: 'Switch to previous tool'
+	String get applePencilGestureActionPreviousTool => 'Switch to previous tool';
 }
 
 // Path: logs
